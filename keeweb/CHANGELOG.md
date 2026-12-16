@@ -1,3 +1,13 @@
+nextcloud-keeweb (0.6.30) — intresrl fork
+* Compatibility with Nextcloud 35 (max-version bumped to 35).
+* Replaced APIs removed in Nextcloud 35: CSP nonce is now injected into the
+  templates via `ContentSecurityPolicyNonceManager` instead of
+  `\OC::$server->getContentSecurityPolicyNonceManager()`, and
+  `allowEvalScript()` is replaced by an explicit `'unsafe-eval'` script source.
+* `viewer.js` is now loaded through a `LoadAdditionalScriptsEvent` listener
+  instead of matching the request URL during boot (ported from upstream 0.6.24–0.6.28).
+* Version number placed above upstream 0.6.29 so it is treated as an upgrade.
+
 nextcloud-keeweb (0.6.25) — intresrl fork
 * Fixed KeeWeb not loading in iframe: added `allowIframes: true` to the config
   endpoint response (required by KeeWeb 1.18.x which disables iframe embedding by default).

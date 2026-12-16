@@ -9,7 +9,9 @@
  * @copyright Jonne Haß 2016
  */
 
-(function ($, OC) {
+(function () {
+  var requestToken = (window.OC && window.OC.requestToken) || document.head.dataset.requesttoken;
+
   // cleanup and prevent duplicates from localStorage / history
   if (localStorage.fileInfo) {
     var fileInfos = JSON.parse(localStorage.fileInfo),
@@ -34,7 +36,7 @@
         }
 
         // Duplicate entry, we've seen it before
-        if ($.inArray(path, paths) !== -1) {
+        if (paths.indexOf(path) !== -1) {
           return false;
         }
 
@@ -45,10 +47,10 @@
     });
 
     fileInfos = fileInfos.map(function(fileInfo) {
-      fileInfo.path = fileInfo.path.replace(/requesttoken=[^&]+/,"requesttoken=" + encodeURIComponent(OC.requestToken));
+      fileInfo.path = fileInfo.path.replace(/requesttoken=[^&]+/,"requesttoken=" + encodeURIComponent(requestToken));
       return fileInfo;
     });
 
     localStorage.fileInfo = JSON.stringify(fileInfos);
   }
-})(jQuery, OC);
+})();
